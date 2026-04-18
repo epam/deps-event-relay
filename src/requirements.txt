@@ -74,7 +74,7 @@ PyJWT==2.10.1
 pytest==8.3.5
 pytest-asyncio==0.26.0
 python-dotenv==1.2.1
-requests==2.28.2
+requests==2.33.0
 requests-oauthlib==2.0.0
 sentry-sdk==1.45.1
 six==1.17.0
