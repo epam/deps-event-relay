@@ -1,0 +1,39 @@
+event_relay:
+  image:
+    path: "/deps-presale-x01/deps-event-relay"
+  resources: {}
+
+
+event_relay_settings:
+  ENV: presale
+
+  LOG_LEVEL: "INFO"
+
+  DATABASE_REQUIRE_SECURE_TRANSPORT: false
+
+
+migration_settings:
+  DATABASE_REQUIRE_SECURE_TRANSPORT: false
+
+
+event_relay_consumer:
+  image:
+    path: "/deps-presale-x01/deps-event-relay"
+
+
+migrator:
+  image:
+    path: "/deps-presale-x01/deps-event-relay-migrator"
+
+
+helm:
+  helm_logs_job_enabled: false
+
+
+csi:
+  vault_namespace: 'k8s-presale'
+  roleName: 'k8s-presale'
+  vaultKubernetesMountPath: 'kubernetes-presale'
+
+service_account:
+  serviceAccountName: 'deps-presale'

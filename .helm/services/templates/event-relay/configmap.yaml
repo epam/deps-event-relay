@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: event-relay-configmap
+  labels:
+    {{- include "deps-event-relay.labels" . | nindent 4 }}
+data:
+  ENV: {{ .Values.event_relay_settings.ENV }}
+  DATABASE_PORT: '{{ .Values.event_relay_settings.DATABASE_PORT }}'
+  DATABASE_DIALECT: '{{ .Values.event_relay_settings.DATABASE_DIALECT }}'
+  DATABASE_DRIVER: '{{ .Values.event_relay_settings.DATABASE_DRIVER }}'
+  DATABASE_REQUIRE_SECURE_TRANSPORT: '{{ .Values.event_relay_settings.DATABASE_REQUIRE_SECURE_TRANSPORT }}'
+
+  {{- if .Values.event_relay_settings.DATABASE_REQUIRE_SECURE_TRANSPORT }}
+  DATABASE_SSLKEY: {{ .Values.migration_settings.DATABASE_SSLKEY_PATH }}
+  DATABASE_SSLCERT: {{ .Values.migration_settings.DATABASE_SSLCERT_PATH }}
+  DATABASE_SSLROOTCERT: {{ .Values.migration_settings.DATABASE_SSLROOTCERT_PATH }}
+  {{- end }}
+
+  AUTH_VERIFY_SSL: '{{ .Values.event_relay_settings.AUTH_VERIFY_SSL }}'
+
+  LOG_LEVEL: '{{ .Values.event_relay_settings.LOG_LEVEL }}'
+  DOCUMENTATION_ENABLED: '{{ .Values.event_relay_settings.DOCUMENTATION_ENABLED }}'
+  CUSTOM_EVENTS: '{{ .Values.event_relay_settings.CUSTOM_EVENTS }}'
+  UVICORN_LIMIT_CONCURRENCY: '{{ .Values.event_relay_settings.UVICORN_LIMIT_CONCURRENCY }}'
+
+  KAFKA_GROUP_ID: '{{ .Values.event_relay_settings.KAFKA_GROUP_ID }}'
+  KAFKA_AUTO_OFFSET_RESET: '{{ .Values.event_relay_settings.KAFKA_AUTO_OFFSET_RESET }}'
+
+  {{ if .Values.event_relay_settings.RABBITMQ_TLS_ENABLED }}
+  RABBITMQ_TLS_HOST: '{{ .Values.event_relay_settings.RABBITMQ_TLS_HOST }}'
+  RABBITMQ_TLS_PORT: '{{ .Values.event_relay_settings.RABBITMQ_TLS_PORT }}'
+  RABBITMQ_TLS_USER: '{{ .Values.event_relay_settings.RABBITMQ_TLS_USER }}'
+  RABBITMQ_TLS_VHOST: '{{ .Values.event_relay_settings.RABBITMQ_TLS_VHOST }}'
+  RABBITMQ_TLS_SUBJECT: '{{ .Values.event_relay_settings.RABBITMQ_TLS_SUBJECT }}'
+  RABBITMQ_TLS_CA_CERT: '{{ .Values.event_relay_settings.RABBITMQ_TLS_CA_CERT }}'
+  RABBITMQ_TLS_CLIENT_CERT: '{{ .Values.event_relay_settings.RABBITMQ_TLS_CLIENT_CERT }}'
+  RABBITMQ_TLS_CLIENT_KEY: '{{ .Values.event_relay_settings.RABBITMQ_TLS_CLIENT_KEY }}'
+  {{ end }}
+
+  {{ if .Values.event_relay_settings.KAFKA_SECURITY_ENABLED }}
+  KAFKA_SASL_MECHANISM: '{{ .Values.event_relay_settings.KAFKA_SASL_MECHANISM }}'
+  KAFKA_SECURITY_PROTOCOL: '{{ .Values.event_relay_settings.KAFKA_SECURITY_PROTOCOL }}'
+  {{ end }}
+  {{ if .Values.message_broker_asb_without_manage_permission.enabled }}
+  ASB_SUBSCRIPTION_STRATEGY: '{{ .Values.event_relay_settings.ASB_SUBSCRIPTION_STRATEGY }}'
+  {{ end }}
+  # Telemetry
+  INSTRUMENTATION_ENABLED: '{{ .Values.event_relay_settings.INSTRUMENTATION_ENABLED }}'
+  SERVICE_NAME: '{{ .Values.event_relay_settings.SERVICE_NAME }}'
+  EXPORTER_TYPE: '{{ .Values.event_relay_settings.EXPORTER_TYPE }}'

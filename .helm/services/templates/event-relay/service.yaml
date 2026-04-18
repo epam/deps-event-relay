@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: event-relay
+  labels:
+    {{- include "deps-event-relay.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.event_relay.service.type }}
+  ports:
+    - port: {{ .Values.event_relay.service.port }}
+      targetPort: http
+      protocol: TCP
+      name: http
+  selector:
+    {{- include "deps-event-relay.selectorLabels" . | nindent 4 }}

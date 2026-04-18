@@ -1,0 +1,35 @@
+version: "3.4"
+
+services:
+  apisumer:
+    build:
+      context: .
+      dockerfile: ./etc/event-relay/Dockerfile
+      target: develop
+      args:
+        REPOSITORY_URL: "${REPOSITORY_URL}"
+      cache_from:
+        - "event-relay-dev:latest"
+    env_file:
+      - ./etc/event-relay/env/.dev.env
+      - .env
+    networks:
+      - deps-network
+    volumes:
+      - ./src/deps_event_relay:/app/deps_event_relay
+      - ./src/tests:/app/tests
+      - ./src/poetry.lock:/app/poetry.lock
+      - ./src/pyproject.toml:/app/pyproject.toml
+      - ./vendors:/vendors
+      - ./src/setup.cfg:/app/setup.cfg
+    ports:
+      - "8840:8000"
+    environment:
+      WDB_SOCKET_SERVER: wdb
+      WDB_NO_BROWSER_AUTO_OPEN: "true"
+    stdin_open: true
+    tty: true
+
+networks:
+  deps-network:
+    external: True

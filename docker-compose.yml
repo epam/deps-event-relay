@@ -1,0 +1,7 @@
+version: "3.4"
+
+services:
+  apisumer:
+    image: "event-relay-dev"
+    container_name: "deps-event-relay"
+    command: python -m deps_event_relay serve
