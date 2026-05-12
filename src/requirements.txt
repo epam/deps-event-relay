@@ -84,7 +84,7 @@ starlette==0.41.3
 typing_extensions==4.13.2
 typing-inspection==0.4.2
 uamqp==1.6.11
-urllib3==1.26.20
+urllib3==2.7.0
 uvicorn==0.18.3
 wrapt==1.17.2
 zipp==3.21.0
