@@ -29,7 +29,7 @@ fixedint==0.1.6
 googleapis-common-protos==1.70.0
 grpcio==1.71.0
 h11==0.16.0
-idna==3.10
+idna==3.15
 importlib_metadata==8.6.1
 iniconfig==2.1.0
 isodate==0.7.2
